@@ -1,0 +1,131 @@
+/* ==========================================================================
+   Cart feedback toast
+   Short message at the bottom of the screen: "Maximum 10 per order",
+   "<Perfume> removed from cart  Undo". Sits above the bag drawer (z-index 300).
+   ========================================================================== */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 400;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  max-width: calc(100vw - 32px);
+  padding: 14px 20px;
+  background: #1b1a17;
+  color: #f6f1e8;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 16px);
+  transition:
+    opacity 0.3s,
+    transform 0.3s,
+    visibility 0s 0.3s;
+}
+
+.toast.on {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
+}
+
+.toast button {
+  padding: 4px 2px;
+  color: #dcc08a;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border-bottom: 1px solid currentColor;
+  cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  .toast {
+    bottom: 88px; /* clear of the phone bottom bar */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast,
+  .toast.on {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   "Added to bag" panel: quantity stepper and Remove
+   ========================================================================== */
+.dw__ctl {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.dw .qt button {
+  width: 34px;
+  height: 34px;
+  cursor: pointer;
+}
+
+.dw .qt output {
+  min-width: 28px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dw .lk {
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.dr--gone img {
+  opacity: 0.45;
+  filter: grayscale(0.6);
+  transition:
+    opacity 0.3s,
+    filter 0.3s;
+}
+
+/* Delete button in the "Added to bag" panel: icon only (the aria-label names it for screen readers) */
+.dw__del {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--ln);
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    color 0.3s,
+    border-color 0.3s,
+    background 0.3s;
+}
+
+.dw__del svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dw__del:hover,
+.dw__del:focus-visible {
+  color: #b0705f;
+  border-color: #e3c4ba;
+  background: #fbf4f1;
+}

@@ -1,0 +1,148 @@
+/* ==========================================================================
+   Hero: announcement bar, headline, call to action
+   ========================================================================== */
+.hero {
+  --hero-title-size: clamp(28px, 4.03vw, 84px);
+
+  position: relative;
+  height: max(640px, 100svh);
+  background: url('../../assets/images/hero-bg.webp') center / cover no-repeat;
+}
+
+/* Dark overlay (≈25% black, sampled from the reference) */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  height: var(--topbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 0.263em; /* balances trailing letter-spacing */
+  font-size: 13px;
+  font-weight: var(--weight-light);
+  letter-spacing: 0.263em;
+  text-transform: uppercase;
+  background: rgba(30, 45, 62, 0.88);
+}
+
+.hero__title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 39.3%;
+  padding-left: 0.226em;
+  text-align: center;
+  white-space: nowrap;
+  font-size: var(--hero-title-size);
+  line-height: 1.14;
+  font-weight: var(--weight-extralight);
+  letter-spacing: 0.226em;
+}
+
+/* Manual line break, only used on phones */
+.hero__title-break {
+  display: none;
+}
+
+.hero__cta {
+  position: absolute;
+  left: 50%;
+  top: 57%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(190px, 19vw, 400px);
+  height: clamp(48px, 4.5vw, 96px);
+  padding-left: 0.159em;
+  border: 2px solid #fff;
+  font-size: clamp(12px, 1.2vw, 26px);
+  font-weight: var(--weight-light);
+  letter-spacing: 0.159em;
+  text-transform: uppercase;
+  transition:
+    background var(--transition),
+    color var(--transition);
+}
+
+.hero__cta:hover {
+  background: #fff;
+  color: #222;
+}
+
+/* ---------- Tablet and below ---------- */
+@media (max-width: 1100px) {
+  .hero {
+    height: max(560px, 100svh);
+  }
+
+  .topbar {
+    font-size: 11px;
+  }
+
+  .hero__title {
+    top: 38%;
+    padding: 0 16px;
+    white-space: normal;
+    font-size: clamp(26px, 5.2vw, 56px);
+    line-height: 1.25;
+    letter-spacing: 0.25em;
+  }
+
+  .hero__cta {
+    top: calc(38% + 135px);
+    width: clamp(190px, 34vw, 290px);
+    height: 54px;
+    font-size: clamp(13px, 1.9vw, 19px);
+  }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 700px) {
+  .hero {
+    --hero-title-size: clamp(22px, 7vw, 36px);
+  }
+
+  /* Announcement bar moves to the bottom of the hero image */
+  .topbar {
+    top: auto;
+    bottom: 0;
+    height: 34px;
+    padding-left: 0.2em;
+    font-size: 10.5px;
+    letter-spacing: 0.2em;
+    background: rgba(30, 45, 62, 0.82);
+  }
+
+  .hero__title {
+    top: 33%;
+    padding: 0 16px 0 calc(16px + 0.24em);
+    font-size: var(--hero-title-size);
+    line-height: 1.2;
+    letter-spacing: 0.24em;
+  }
+
+  .hero__title-break {
+    display: inline;
+  }
+
+  /* Positioned from the title's real size so the gap holds at any width */
+  .hero__cta {
+    top: calc(33% + var(--hero-title-size) * 2.4 + 40px);
+    width: clamp(210px, 58vw, 300px);
+    height: 60px;
+    padding-left: 0.2em;
+    font-size: 14px;
+    letter-spacing: 0.2em;
+  }
+}

@@ -1,0 +1,132 @@
+/* ==========================================================================
+   Footer — premium sunshine & shine (v3)
+   Canvas handles sun, rays, flare, dust, glints. This block adds the glass
+   panel light-sweep, shimmering logo and twinkling gold sparkles.
+   ========================================================================== */
+.site-footer__panel {
+  box-shadow:
+    0 30px 80px rgba(10, 14, 20, 0.28),
+    inset -90px 0 130px -100px rgba(255, 226, 160, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+/* gold light travelling along the top edge of the glass */
+.site-footer__panel::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 236, 185, 0.35) 25%,
+      rgba(255, 246, 214, 1) 50%,
+      rgba(255, 236, 185, 0.35) 75%,
+      transparent
+    )
+    no-repeat;
+  background-size: 38% 100%;
+  animation: ftEdge 9s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+@keyframes ftEdge {
+  0%,
+  30% {
+    background-position: -100% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* logo: soft champagne glint sweeping across the letters */
+.site-footer__logo {
+  background: linear-gradient(
+    105deg,
+    #fff 0%,
+    #fff 36%,
+    #f3dca6 44%,
+    #fffaf0 50%,
+    #f3dca6 56%,
+    #fff 64%,
+    #fff 100%
+  );
+  background-size: 280% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: ftShine 8s ease-in-out infinite;
+}
+@keyframes ftShine {
+  0%,
+  50% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0% 0;
+  }
+}
+
+/* twinkling four-point sparkles (created by the footer script) */
+.ftsp {
+  position: absolute;
+  z-index: 2;
+  width: var(--s, 10px);
+  height: var(--s, 10px);
+  margin: calc(var(--s, 10px) / -2) 0 0 calc(var(--s, 10px) / -2);
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.2) rotate(0deg);
+  animation: ftTw 4.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+.ftsp::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, #fff 0, #fff6dc 38%, #ffe4a6 100%);
+  clip-path: polygon(50% 0, 57% 43%, 100% 50%, 57% 57%, 50% 100%, 43% 57%, 0 50%, 43% 43%);
+}
+.ftsp::after {
+  content: '';
+  position: absolute;
+  inset: -130%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 236, 176, 0.55) 0,
+    rgba(255, 226, 150, 0.16) 34%,
+    transparent 62%
+  );
+}
+@keyframes ftTw {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.2) rotate(0deg);
+  }
+  42%,
+  58% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18) rotate(52deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer__panel::before,
+  .ftsp {
+    display: none;
+  }
+  .site-footer__logo {
+    animation: none;
+    background: none;
+    -webkit-text-fill-color: #fff;
+    color: #fff;
+  }
+}

@@ -1,0 +1,39 @@
+/* ==========================================================================
+   Hero depth effect
+   Parallax layers added by js/features/hero-depth.js.
+   ========================================================================== */
+
+.hero {
+  isolation: isolate;
+  overflow: hidden;
+}
+.hero.has-depth {
+  background: none;
+}
+.hero__bg {
+  position: absolute;
+  inset: -6%;
+  z-index: -1;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  will-change: transform;
+  transform: translate3d(0, 0, 0) scale(1.06);
+  backface-visibility: hidden;
+}
+.hero__glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+  opacity: 0.9;
+  background: radial-gradient(
+    600px circle at var(--gx, 50%) var(--gy, 50%),
+    rgba(255, 236, 190, 0.55),
+    transparent 65%
+  );
+}
+.hero__title,
+.hero__cta {
+  will-change: translate;
+}

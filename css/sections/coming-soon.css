@@ -1,0 +1,372 @@
+/* ==========================================================================
+   Coming soon (Nº 10, Nº 11)
+
+   A full-bleed scene that is blurred, with a "flashlight" circle that follows
+   the cursor and reveals the sharp scene underneath. Below the headline sits a
+   glass card that is built exactly like a product card (same size, glass,
+   position and type scale); the notify form takes the place of the price,
+   quantity stepper and "Add to cart" button.
+
+   Markup:   section.soon > .soon__scene (x2) + .soon__beam + .soon__headline + .soon__card
+   Behaviour: js/features/coming-soon.js sets --mx, --my (light centre) and --r (radius).
+
+   Modifiers
+     .soon--n10      card sits on the right, like an even-numbered product
+     .soon--glacier  Nº 11: its own scene image, icy accent, card on the left
+
+   Layout is mobile-first: the base styles stack the scene above the card, and
+   the min-width: 1101px block lays the card over the scene like the products.
+   ========================================================================== */
+
+/* ---------- Variables ---------- */
+.soon {
+  --soon-scene: url('../../assets/images/soon-scene.webp');
+  --soon-blur: 26px; /* eased by GSAP while the section scrolls in */
+  --soon-dim: 0.6; /* brightness of the blurred copy */
+  --soon-saturate: 0.9;
+  --soon-glow: 0.2; /* strength of the glow inside the light */
+  --soon-accent: #dcc08a; /* label dot, status text, button tint */
+  --soon-button-mix: 70%; /* how much accent the notify button keeps (rest is black) */
+  --soon-beam: 255, 240, 210; /* rgb of the glow inside the light */
+  --mx: 50%; /* light centre, set from JS */
+  --my: 52%;
+  --r: 52px; /* light radius, set from JS */
+  --image-height: min(115vw, 560px); /* scene height when stacked above the card */
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-bottom: 28px;
+  color: #fff;
+  background: #0b1228;
+  touch-action: pan-y;
+}
+
+.soon--glacier {
+  --soon-scene: url('../../assets/images/soon-glacier.webp');
+  --soon-dim: 0.66;
+  --soon-saturate: 1;
+  --soon-glow: 0.24;
+  --soon-accent: #bfe4f3;
+  --soon-button-mix: 42%;
+  --soon-beam: 225, 244, 255;
+  background: #0a2236;
+}
+
+/* ---------- Scene: blurred copy, sharp copy (masked), glow ---------- */
+.soon__scene,
+.soon__beam {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--image-height) + 120px);
+  /* fade the bottom edge into the card area */
+  -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
+}
+
+.soon__scene {
+  z-index: -3;
+  background: var(--soon-scene) center / cover no-repeat;
+}
+
+.soon__scene--blur {
+  filter: blur(var(--soon-blur)) brightness(var(--soon-dim)) saturate(var(--soon-saturate));
+}
+
+/* Only the flashlight circle of the sharp copy is visible */
+.soon__scene--sharp {
+  z-index: -2;
+  -webkit-mask-image: radial-gradient(
+    circle var(--r) at var(--mx) var(--my),
+    #000 0%,
+    rgba(0, 0, 0, 0.9) 38%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: radial-gradient(
+    circle var(--r) at var(--mx) var(--my),
+    #000 0%,
+    rgba(0, 0, 0, 0.9) 38%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+/* Soft glow inside the beam, so it feels like real light */
+.soon__beam {
+  z-index: -1;
+  background: radial-gradient(
+    circle var(--r) at var(--mx) var(--my),
+    rgba(var(--soon-beam), var(--soon-glow)) 0%,
+    rgba(var(--soon-beam), calc(var(--soon-glow) * 0.25)) 55%,
+    rgba(var(--soon-beam), 0) 100%
+  );
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+/* ---------- Headline ---------- */
+.soon__headline {
+  position: absolute;
+  top: calc(var(--image-height) * 0.2);
+  left: 0;
+  right: 0;
+  text-align: center;
+  pointer-events: none;
+}
+
+.soon__title {
+  padding-left: 0.226em; /* balances the trailing letter-spacing */
+  font-size: clamp(30px, 6.4vw, 52px);
+  line-height: 1.14;
+  font-weight: 150; /* needs the variable Inter weight range (see index.html) */
+  letter-spacing: 0.226em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Card: same glass as .product-card ---------- */
+.soon__card {
+  position: relative;
+  margin: calc(var(--image-height) - 34px) 4% 0;
+  padding: 24px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(10, 10, 10, 0.26);
+  -webkit-backdrop-filter: blur(32px);
+  backdrop-filter: blur(32px);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* Name, with the "No. 10" label above it (read from data-no) */
+.soon__name {
+  font-size: 26px;
+  line-height: 34px;
+  font-weight: var(--weight-light);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.soon__name::before {
+  content: 'No. ' attr(data-no);
+  display: block;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: var(--weight-regular);
+  letter-spacing: 0.2em;
+  opacity: 0.85;
+}
+
+.soon__details {
+  margin-top: 14px;
+  list-style: none;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: var(--weight-regular);
+  text-transform: uppercase;
+}
+
+.soon__details li + li {
+  margin-top: 7px;
+}
+
+/* ---------- Notify form (price + stepper + button on a product card) ---------- */
+.soon__notify {
+  margin-top: 22px;
+}
+
+.soon__notify-title {
+  font-size: 21px;
+  line-height: 26px;
+  font-weight: var(--weight-light);
+}
+
+.soon__notify-row {
+  display: flex;
+  margin-top: 12px;
+}
+
+/* Email field: styled like the quantity stepper */
+.soon__notify input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 0;
+  outline: none;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: var(--weight-light);
+  transition: background 0.3s;
+}
+
+.soon__notify input::placeholder {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.soon__notify input:focus {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Button: styled like "Add to cart" */
+.soon__button {
+  height: 44px;
+  padding: 0 28px;
+  background-color: color-mix(in srgb, var(--soon-accent) var(--soon-button-mix), #000);
+  color: #fff;
+  font-size: 13px;
+  font-weight: var(--weight-light);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-shadow: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: filter 0.5s ease;
+}
+
+.soon__button:hover {
+  filter: brightness(1.07);
+}
+
+.soon__status {
+  min-height: 18px;
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: 0.04em;
+  color: var(--soon-accent);
+}
+
+/* Short shake for a wrong email (Essence.utils.shake) */
+.soon__notify-row.is-shaking {
+  animation: soon-shake 0.4s;
+}
+
+@keyframes soon-shake {
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+
+/* ---------- Small phones: stack the form ---------- */
+@media (max-width: 560px) {
+  .soon__name {
+    font-size: 22px;
+  }
+
+  .soon__title {
+    font-size: clamp(28px, 8.6vw, 38px);
+  }
+
+  .soon__notify-row {
+    flex-direction: column;
+  }
+
+  .soon__notify input {
+    flex: none;
+  }
+}
+
+/* ---------- Desktop: card laid over the scene, like a product section ---------- */
+@media (min-width: 1101px) {
+  .soon {
+    height: var(--product-height);
+    padding-bottom: 0;
+  }
+
+  .soon__scene,
+  .soon__beam {
+    inset: 0;
+    height: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .soon__scene--sharp {
+    -webkit-mask-image: radial-gradient(
+      circle var(--r) at var(--mx) var(--my),
+      #000 0%,
+      rgba(0, 0, 0, 0.9) 38%,
+      rgba(0, 0, 0, 0) 100%
+    );
+    mask-image: radial-gradient(
+      circle var(--r) at var(--mx) var(--my),
+      #000 0%,
+      rgba(0, 0, 0, 0.9) 38%,
+      rgba(0, 0, 0, 0) 100%
+    );
+  }
+
+  .soon__headline {
+    top: 19%;
+  }
+
+  .soon__title {
+    font-size: clamp(26px, 2.4vw, 48px);
+  }
+
+  /* Same box as a desktop product card, centred like it */
+  .soon__card {
+    position: absolute;
+    left: 50%;
+    top: 596px;
+    width: var(--card-width);
+    height: 192px;
+    margin: 0 0 0 calc(var(--card-width) / -2);
+    padding: 0;
+  }
+
+  .soon__name,
+  .soon__details,
+  .soon__notify {
+    position: absolute;
+  }
+
+  .soon__name {
+    top: 24px;
+    left: 48px;
+    font-size: 22px;
+    line-height: 32px;
+  }
+
+  .soon__details {
+    top: 88px;
+    left: 48px;
+    margin-top: 0;
+    font-size: 13px;
+    line-height: 20px;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+  }
+
+  .soon__details li + li {
+    margin-top: 6px;
+  }
+
+  /* Where the price, stepper and "Add to cart" sit on a product card */
+  .soon__notify {
+    top: 24px;
+    left: 547px;
+    right: 48px;
+    margin-top: 0;
+  }
+
+  .soon__notify-row {
+    margin-top: 64px; /* puts the row at 114px, level with the stepper */
+  }
+
+  .soon__status {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 148px;
+    min-height: 0;
+    margin: 0;
+  }
+}

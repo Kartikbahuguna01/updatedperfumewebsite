@@ -1,0 +1,33 @@
+/* ==========================================================================
+   Design tokens
+   Breakpoints used across the project:
+     desktop  > 1100px   (reference design, 1440px wide)
+     tablet   701–1100px
+     phone    ≤ 700px
+   ========================================================================== */
+:root {
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --weight-extralight: 200;
+  --weight-light: 300;
+  --weight-regular: 400;
+
+  /* Colour */
+  --color-text: #fff;
+  --color-ink: #000;
+  --color-band: #333;
+  --color-gold: #dcc08a;
+
+  /* Layout */
+  --topbar-height: 32px;
+  --nav-width: 621px;
+  --nav-height: 46px;
+  --nav-bottom: 40px;
+  --band-height: 82px;
+  --product-height: 805px;
+  --card-width: 969px;
+  --card-height: 180px;
+
+  /* Motion */
+  --transition: 0.2s ease;
+}

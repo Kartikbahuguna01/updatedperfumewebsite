@@ -1,0 +1,374 @@
+/* ==========================================================================
+   Collection band + product sections
+   Desktop: full-bleed image with a frosted-glass card laid over its lower part.
+   Tablet/phone: image on top (so the bottle stays visible), card below it.
+   Each product sets its own image and accent colour through custom properties.
+   ========================================================================== */
+
+/* ---------- Collection band ---------- */
+.collection-band {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--band-height);
+  padding-left: 0.135em;
+  font-size: 22px;
+  font-weight: var(--weight-light);
+  letter-spacing: 0.135em;
+  text-transform: uppercase;
+  color: #e8e8e8;
+  background: var(--color-band);
+}
+
+/* ---------- Product section ---------- */
+.product {
+  --bottle-x: 0.5; /* horizontal position of the bottle in the image (0–1) */
+
+  position: relative;
+  height: var(--product-height);
+  overflow: hidden;
+  background: var(--product-image) center / cover no-repeat;
+}
+
+.product--citrus {
+  --product-image: url('../../assets/images/product-citrus.webp');
+  --accent: #eb8117;
+}
+.product--ocean {
+  --product-image: url('../../assets/images/product-ocean.webp');
+  --accent: #02b4b5;
+}
+.product--lavender {
+  --product-image: url('../../assets/images/product-lavender.webp');
+  --accent: #bd65ad;
+  --bottle-x: 0.501;
+}
+.product--rosa {
+  --product-image: url('../../assets/images/product-rosa.webp');
+  --accent: #f66c83;
+}
+.product--arctic {
+  --product-image: url('../../assets/images/product-arctic.webp');
+  --accent: #9dcde9;
+}
+.product--vanilla {
+  --product-image: url('../../assets/images/product-vanilla.webp');
+  --accent: #ecc080;
+}
+.product--desert {
+  --product-image: url('../../assets/images/product-desert.webp');
+  --accent: #dbaba2;
+}
+.product--lime {
+  --product-image: url('../../assets/images/product-lime.webp');
+  --accent: #d2ba2f;
+}
+.product--sun {
+  --product-image: url('../../assets/images/product-sun.webp');
+  --accent: #fdc11f;
+}
+
+/* ---------- Product card (desktop layout, absolutely positioned) ---------- */
+.product-card {
+  position: absolute;
+  left: 50%;
+  top: 596px;
+  width: var(--card-width);
+  height: var(--card-height);
+  margin-left: calc(var(--card-width) / -2);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.1); /* glass tint sampled from the reference */
+  -webkit-backdrop-filter: blur(32px);
+  backdrop-filter: blur(32px);
+}
+
+.product-card__name {
+  position: absolute;
+  left: 56px;
+  top: 15px;
+  font-size: 24px;
+  line-height: 34px;
+  font-weight: var(--weight-light);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.product-card__details {
+  position: absolute;
+  left: 56px;
+  top: 66px;
+  list-style: none;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: var(--weight-regular);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-ink);
+}
+
+.product-card__details li + li {
+  margin-top: 9px;
+}
+
+.product-card__pricing {
+  position: absolute;
+  left: 383px;
+  top: 16px;
+}
+
+.product-card__price {
+  display: block;
+  font-size: 21px;
+  line-height: 26px;
+  font-weight: var(--weight-light);
+}
+
+.product-card__was {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: var(--weight-regular);
+  text-decoration: line-through;
+  color: var(--color-ink);
+}
+
+/* "Save ₹600" tag beside the price (same tag as on the product page) */
+.product-card__off {
+  position: absolute;
+  left: calc(100% + 14px);
+  top: 3px;
+  padding: 3px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: var(--weight-regular);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #fff;
+}
+@media (max-width: 1100px) {
+  .product-card__off {
+    position: static;
+    display: inline-block;
+    margin-top: 8px;
+  }
+}
+
+.product-card__quantity {
+  position: absolute;
+  left: 482px;
+  top: 66px;
+}
+
+.product-card__add {
+  position: absolute;
+  left: 566px;
+  top: 66px;
+  width: 290px;
+  height: 44px;
+  font-size: 13px;
+  font-weight: var(--weight-light);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--accent);
+  transition: filter var(--transition);
+}
+
+.product-card__add:hover {
+  filter: brightness(1.07);
+}
+
+/* ---------- Quantity stepper ---------- */
+.quantity {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 76px;
+  height: 44px;
+  font-size: 13px;
+  font-weight: var(--weight-light);
+  color: #fff;
+  background: var(--accent);
+  border-left: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.quantity__button {
+  width: 14px;
+  height: 26px;
+  font-size: 14px;
+  line-height: 26px;
+  font-weight: var(--weight-light);
+}
+
+.quantity__value {
+  min-width: 10px;
+  text-align: center;
+}
+
+/* ==========================================================================
+   Tablet and below: stack image and card so the bottle is never covered
+   ========================================================================== */
+@media (max-width: 1100px) {
+  .collection-band {
+    height: 64px;
+    font-size: clamp(13px, 3.2vw, 23px);
+  }
+
+  .product {
+    --image-height: min(115vw, 560px);
+
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    isolation: isolate;
+  }
+
+  /* Blurred copy of the image fills the area behind the card */
+  .product::after {
+    content: '';
+    position: absolute;
+    inset: -30px;
+    z-index: -2;
+    background: var(--product-image) center / cover no-repeat;
+    -webkit-filter: blur(24px) saturate(1.1);
+    filter: blur(24px) saturate(1.1);
+  }
+
+  /* Crisp, zoomed image area that frames the bottle, fading into the blur */
+  .product::before {
+    content: '';
+    flex: none;
+    height: var(--image-height);
+    /* Horizontal position shifts the image so the bottle (at --bottle-x of the
+       image width, 0.5 = centred) lands in the middle of the frame. 2.3987 =
+       1.35 (zoom) × 1672/941 (image aspect). */
+    background: var(--product-image)
+      calc(50% - (var(--bottle-x) - 0.5) * var(--image-height) * 2.3987) 58% / auto 135% no-repeat;
+    -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+  }
+
+  .product-card {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    height: auto;
+    margin: -34px 4% 28px;
+    padding: 22px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 14px;
+  }
+
+  /* Grid children drop their desktop absolute positions */
+  .product-card__name,
+  .product-card__details,
+  .product-card__pricing,
+  .product-card__quantity,
+  .product-card__add {
+    position: static;
+  }
+
+  .product-card__name {
+    grid-column: 1;
+    font-size: 26px;
+    line-height: 34px;
+  }
+  .product-card__pricing {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: right;
+  }
+  .product-card__details {
+    grid-column: 1 / -1;
+    white-space: normal;
+  }
+  .product-card__quantity {
+    grid-column: 1;
+  }
+
+  .quantity {
+    height: 48px;
+  }
+
+  .product-card__add {
+    grid-column: 2;
+    width: auto;
+    min-width: 150px;
+    height: 48px;
+    padding: 0 18px;
+    white-space: nowrap;
+  }
+}
+
+/* ---------- Small phones ---------- */
+@media (max-width: 560px) {
+  .product-card__name {
+    font-size: 22px;
+  }
+  .product-card__details {
+    font-size: 12px;
+    line-height: 18px;
+  }
+  .product-card__price {
+    font-size: 20px;
+  }
+  .product-card__add {
+    font-size: 13px;
+  }
+}
+
+/* ==========================================================================
+   Picture is clickable (only on perfumes that have a product page, see .has-page):
+   a small zoom on the bottle hints that it opens the page
+   (js/features/product-detail.js handles the click)
+   ========================================================================== */
+.product.has-page,
+.product.has-page .product-card__name {
+  cursor: pointer;
+}
+
+.product-card {
+  cursor: default;
+}
+
+@media (min-width: 1101px) {
+  /* The picture moves onto its own layer so only it can grow (the glass card stays still) */
+  .product {
+    background: none;
+  }
+
+  .product::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--product-image) center / cover no-repeat;
+    transform-origin: calc(var(--bottle-x) * 100%) 62%;
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@media (hover: hover) {
+  @media (min-width: 1101px) {
+    .product.has-page:hover:not(:has(.product-card:hover))::before {
+      transform: scale(1.05);
+    }
+  }
+
+  @media (max-width: 1100px) {
+    .product::before {
+      transform-origin: 50% 62%;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .product.has-page:hover:not(:has(.product-card:hover))::before {
+      transform: scale(1.05);
+    }
+  }
+}

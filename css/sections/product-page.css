@@ -1,0 +1,1264 @@
+/* ==========================================================================
+   Full product page (js/features/product-page.js)
+
+   Rebuilt from the Figma reference (1440px wide). Measurements below are taken
+   from that file: sizes in px at 1440, letter-spacing in em. Below 1100px the
+   type scales down and the buy card stacks under the picture.
+
+   Page order: bar · nav · hero + buy card · intro · notes picture ·
+   accordion · display picture · reviews
+   ========================================================================== */
+
+.pp {
+  --pp-accent: #eb8117; /* overridden per perfume from js/data/product-pages.js */
+  --pp-grey: #6b6b6b; /* headings and icons */
+  --pp-label: #858585; /* small labels in the lists */
+  --pp-ink: #000;
+  --pp-gutter: 48px; /* page side margin */
+  --pp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: fixed;
+  inset: 0;
+  z-index: 200; /* above the page, below the shop panels (299+) */
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: #fff;
+  color: var(--pp-ink);
+  font-family: var(--font-sans);
+  font-weight: var(--weight-light);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.45s,
+    visibility 0.45s;
+}
+
+.pp.on {
+  opacity: 1;
+  visibility: visible;
+}
+
+.pp *,
+.pp *::before,
+.pp *::after {
+  box-sizing: border-box;
+}
+
+:where(.pp) :is(h1, h2, p, ul) {
+  margin: 0;
+}
+
+:where(.pp) :is(h1, h2) {
+  font-weight: inherit;
+}
+
+:where(.pp) ul {
+  padding: 0;
+  list-style: none;
+}
+
+:where(.pp) button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.pp :is(button, [tabindex]):focus-visible {
+  outline: 2px solid var(--pp-accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Announcement bar ---------- */
+.pp__bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  height: 33px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 0.27em; /* balances the trailing letter-spacing */
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 13px;
+  letter-spacing: 0.27em;
+  text-transform: uppercase;
+}
+
+/* ---------- Navigation: exactly the homepage bar (621 x 46px, same icons, logo and spacing) ---------- */
+.pp__nav {
+  position: fixed;
+  top: 49px; /* 33px announcement bar + the same 16px gap the home bar keeps when it is pinned */
+  left: 50%;
+  z-index: 3;
+  transform: translateX(-50%);
+  width: var(--nav-width, 621px);
+  height: var(--nav-height, 46px);
+  padding: 0;
+  background: rgba(0, 0, 0, 0.6);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  color: #fff;
+  transition: top 0.35s var(--pp-ease);
+}
+
+.pp.is-scrolled .pp__nav {
+  top: 16px;
+}
+
+.pp__nav-icons {
+  display: contents;
+}
+
+.pp__nav-btn {
+  position: absolute;
+  top: calc((var(--nav-height, 46px) - 22px) / 2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+}
+
+.pp__nav-btn[data-nav='menu'] {
+  left: 31px;
+}
+.pp__nav-btn[data-nav='search'] {
+  left: 482px;
+}
+.pp__nav-btn[data-nav='user'] {
+  left: 526px;
+}
+.pp__nav-btn[data-nav='cart'] {
+  left: 570px;
+}
+
+.pp__nav-btn svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition:
+    opacity 0.5s var(--pp-ease),
+    transform 0.5s var(--pp-ease);
+}
+
+.pp__nav-btn:hover svg {
+  opacity: 0.7;
+  transform: translateY(-2px);
+}
+
+.pp__logo {
+  position: absolute;
+  left: 223px;
+  top: 0;
+  display: flex;
+  align-items: center;
+  height: var(--nav-height, 46px);
+  padding: 0;
+  font-size: 20px;
+  font-weight: var(--weight-light);
+  letter-spacing: 0.524em;
+}
+
+/* ---------- Hero ---------- */
+.pp__hero {
+  position: relative;
+  height: 805px;
+  overflow: hidden;
+}
+
+.pp__scene {
+  position: absolute;
+  inset: 0;
+  background: #fff center / cover no-repeat;
+}
+
+/* Buy card: same layout as the home page card, with a darker glass tint so the white type stays readable on bright pictures */
+.pp__card {
+  position: absolute;
+  left: 50%;
+  top: 596px;
+  width: 969px;
+  height: 192px;
+  margin-left: calc(969px / -2);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: linear-gradient(180deg, rgba(20, 18, 16, 0.6) 0%, rgba(20, 18, 16, 0.46) 100%);
+  -webkit-backdrop-filter: blur(26px) saturate(1.15);
+  backdrop-filter: blur(26px) saturate(1.15);
+  box-shadow:
+    0 22px 56px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+
+.pp__name {
+  position: absolute;
+  left: 48px;
+  top: 24px;
+  font-size: 30px;
+  line-height: 32px;
+  font-weight: var(--weight-light);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+/* "No. 01" above the name */
+.pp__no {
+  display: block;
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.2em;
+  font-weight: var(--weight-regular);
+  opacity: 0.85;
+}
+
+.pp__details {
+  position: absolute;
+  left: 48px;
+  top: 88px;
+  font-size: 13px;
+  line-height: 20px;
+  letter-spacing: 0.12em;
+  font-weight: var(--weight-regular);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #fff;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+}
+
+.pp__details li + li {
+  margin-top: 6px;
+}
+
+.pp__pricing {
+  position: absolute;
+  left: 547px;
+  top: 24px;
+}
+
+.pp__price {
+  display: block;
+  font-size: 21px;
+  line-height: 26px;
+  font-weight: var(--weight-light);
+  color: #fff;
+}
+
+.pp__was {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: var(--weight-regular);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.pp__off {
+  display: inline-block;
+  margin-top: 7px;
+  padding: 3px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: var(--weight-regular);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+/* Stepper: shows how many of this perfume are in the bag (0 until one is added) */
+.pp__qty {
+  position: absolute;
+  left: 547px;
+  top: 114px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 84px;
+  height: 44px;
+  padding: 0 3px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 15px;
+  font-weight: var(--weight-regular);
+}
+
+.pp__qty button {
+  width: 26px;
+  height: 100%;
+  font-size: 18px;
+  line-height: 1;
+  font-weight: var(--weight-light);
+  transition:
+    opacity 0.2s,
+    background 0.2s;
+}
+
+.pp__qty button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.pp__qty button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.pp__qty output {
+  min-width: 20px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.pp__add {
+  position: absolute;
+  left: 639px;
+  top: 114px;
+  width: 282px;
+  height: 44px;
+  background: color-mix(in srgb, var(--pp-accent) 70%, #000);
+  color: #fff;
+  font-size: 13px;
+  font-weight: var(--weight-regular);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition:
+    filter 0.4s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.15s ease;
+}
+
+.pp__add:hover {
+  filter: brightness(1.07);
+}
+
+.pp__add:active {
+  transform: scale(0.99);
+}
+
+/* Perfume already in the bag: the button becomes an outlined "Go to cart" */
+.pp__add.is-go {
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+}
+
+.pp__bagnote {
+  position: absolute;
+  left: 547px;
+  top: 166px;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: var(--weight-regular);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* Desktop buy column (same arrangement as the home cards): price and MRP at the top,
+   quantity and "Add to cart" side by side on one row. Phones keep their own layout below. */
+@media (min-width: 1101px) {
+  .pp__pricing {
+    left: 383px;
+    top: 24px;
+  }
+
+  .pp__price {
+    font-size: 28px;
+    line-height: 34px;
+  }
+
+  /* "Save ₹600" sits beside the price, like on the home cards */
+  .pp__off {
+    position: absolute;
+    top: 5px;
+    left: calc(100% + 14px);
+    margin-top: 0;
+    white-space: nowrap;
+  }
+
+  .pp__qty {
+    left: 486px;
+    top: 72px;
+    width: 88px;
+    height: 52px;
+  }
+
+  .pp__add {
+    left: 587px;
+    top: 72px;
+    width: 334px;
+    height: 52px;
+  }
+
+  .pp__bagnote {
+    left: 486px;
+    top: 140px;
+  }
+}
+
+/* ---------- Intro ---------- */
+.pp__intro {
+  padding: 155px var(--pp-gutter) 0;
+  text-align: center;
+}
+
+.pp__brand {
+  padding-left: 0.46em;
+  font-size: 48px;
+  line-height: 79.6px;
+  font-weight: 200;
+  letter-spacing: 0.46em;
+  color: var(--pp-grey);
+}
+
+.pp__lead {
+  max-width: 1160px;
+  margin: 46px auto 0;
+  font-size: 36px;
+  line-height: 70px;
+  letter-spacing: 0.184em;
+  color: var(--pp-accent);
+}
+
+/* ---------- Pictures ---------- */
+.pp__figure {
+  width: min(1344px, 100% - 2 * var(--pp-gutter));
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.pp__figure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pp__figure--notes {
+  height: 788px;
+  margin-top: 126px;
+}
+
+.pp__figure--display {
+  aspect-ratio: 1672 / 941;
+  margin-top: 32px;
+}
+
+/* ---------- Section titles (accordion + reviews) ---------- */
+.pp-title {
+  display: block;
+  font-size: 40px;
+  line-height: 63px;
+  font-weight: 200;
+  letter-spacing: 0.327em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--pp-grey);
+}
+
+/* ---------- Accordion ---------- */
+.pp__accordion {
+  width: min(1344px, 100% - 2 * var(--pp-gutter));
+  margin: 81px auto 0;
+}
+
+.pp-acc {
+  margin-bottom: 56px; /* closed: a calm stack of titles */
+  transition: margin-bottom 0.5s var(--pp-ease);
+}
+
+.pp-acc.is-open {
+  margin-bottom: 130px; /* open: the generous gap of the design */
+}
+
+.pp-acc__head button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 0 0 0;
+  text-align: left;
+}
+
+/* Plus that turns into a minus: the vertical bar folds away when open */
+.pp-acc__icon {
+  position: relative;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  margin-right: 6px;
+}
+
+.pp-acc__icon::before,
+.pp-acc__icon::after {
+  content: '';
+  position: absolute;
+  background: var(--pp-grey);
+  transition: transform 0.4s var(--pp-ease);
+}
+
+.pp-acc__icon::before {
+  left: 0;
+  right: 0;
+  top: 14px;
+  height: 2px;
+}
+
+.pp-acc__icon::after {
+  top: 0;
+  bottom: 0;
+  left: 14px;
+  width: 2px;
+}
+
+.pp-acc.is-open .pp-acc__icon::after {
+  transform: scaleY(0);
+}
+
+.pp-acc__head button:hover .pp-title {
+  color: var(--pp-accent);
+}
+
+.pp-acc__head button:hover .pp-acc__icon::before,
+.pp-acc__head button:hover .pp-acc__icon::after {
+  background: var(--pp-accent);
+}
+
+/* Height animates from 0 to its content (grid 0fr → 1fr) */
+.pp-acc__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.5s var(--pp-ease),
+    opacity 0.4s,
+    visibility 0s 0.5s;
+}
+
+.pp-acc.is-open .pp-acc__panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+  transition:
+    grid-template-rows 0.5s var(--pp-ease),
+    opacity 0.5s 0.1s,
+    visibility 0s;
+}
+
+.pp-acc__inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.pp-acc__body {
+  padding-top: 24px;
+  font-size: 20px;
+  line-height: 38px;
+  letter-spacing: 0.16em;
+  color: var(--pp-accent);
+}
+
+/* "LABEL: value" rows are set in capitals, the label in grey */
+.pp-acc__body p span {
+  color: var(--pp-label);
+}
+
+.pp-acc__body p:has(span) {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+/* ---------- Reviews ---------- */
+.pp__reviews {
+  width: min(1344px, 100% - 2 * var(--pp-gutter));
+  margin: 216px auto 0;
+  padding-bottom: 621px; /* the empty space under the reviews in the design */
+}
+
+.pp-review-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 127px;
+  padding: 0 7px;
+}
+
+.pp-review {
+  display: flex;
+  flex-direction: column;
+  min-height: 580px;
+  overflow: hidden;
+  border: 1px solid #e4e4e4;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+  transition:
+    transform 0.4s var(--pp-ease),
+    box-shadow 0.4s var(--pp-ease),
+    border-color 0.4s;
+}
+
+.pp-review:hover,
+.pp-review:focus-visible {
+  transform: translateY(-8px);
+  border-color: var(--pp-accent);
+  box-shadow: 0 22px 44px -16px rgba(0, 0, 0, 0.22);
+}
+
+.pp-review__photo {
+  height: 367px;
+  overflow: hidden;
+}
+
+.pp-review__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--pp-ease);
+}
+
+.pp-review:hover .pp-review__photo img,
+.pp-review:focus-visible .pp-review__photo img {
+  transform: scale(1.06);
+}
+
+.pp-review__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 18px 18px 16px;
+}
+
+.pp-review__name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 26px;
+  font-size: 22px;
+  line-height: 26px;
+  font-weight: var(--weight-regular);
+  color: #111;
+}
+
+.pp-badge {
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: #000;
+  color: #fff;
+  font-size: 12px;
+  line-height: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.pp-stars {
+  display: flex;
+  gap: 9px;
+  margin-top: 10px;
+}
+
+.pp-stars svg {
+  width: 18px;
+  height: 18px;
+  fill: #000;
+}
+
+.pp-review__text {
+  margin-top: 12px;
+  font-size: 17.5px;
+  line-height: 24.5px;
+  font-weight: var(--weight-light);
+  color: #222;
+}
+
+.pp-review__date {
+  margin-top: auto;
+  padding-top: 12px;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: var(--weight-regular);
+  color: #222;
+}
+
+/* ---------- Review, larger view ---------- */
+.pp-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(10, 10, 10, 0.62);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.pp-lightbox[hidden] {
+  display: none;
+}
+
+.pp-lightbox.on {
+  opacity: 1;
+}
+
+.pp-lightbox__panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  width: min(980px, 100%);
+  max-height: 100%;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.4);
+  transform: translateY(14px) scale(0.98);
+  transition: transform 0.4s var(--pp-ease);
+}
+
+.pp-lightbox.on .pp-lightbox__panel {
+  transform: none;
+}
+
+.pp-lightbox__photo {
+  min-height: 460px;
+}
+
+.pp-lightbox__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pp-lightbox__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px 44px;
+}
+
+.pp-lightbox__body .pp-review__name {
+  font-size: 28px;
+  line-height: 34px;
+}
+
+.pp-lightbox__body .pp-stars {
+  margin-top: 14px;
+}
+
+.pp-lightbox__body .pp-stars svg {
+  width: 22px;
+  height: 22px;
+}
+
+.pp-lightbox__body .pp-review__text {
+  margin-top: 20px;
+  font-size: 22px;
+  line-height: 32px;
+}
+
+.pp-lightbox__body .pp-review__date {
+  margin-top: 28px;
+  padding-top: 0;
+  font-size: 15px;
+  color: #666;
+}
+
+.pp-lightbox__nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 36px;
+  font-size: 14px;
+  color: #666;
+}
+
+.pp-lightbox__nav button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ccc;
+  border-radius: 50%;
+  font-size: 18px;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    border-color 0.25s;
+}
+
+.pp-lightbox__nav button:hover {
+  border-color: var(--pp-accent);
+  background: var(--pp-accent);
+  color: #fff;
+}
+
+.pp-lightbox__close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: 1;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 26px;
+  line-height: 40px;
+}
+
+/* ==========================================================================
+   Tablet and phone: the type scales down, the buy card stacks under the picture
+   ========================================================================== */
+@media (max-width: 1100px) {
+  .pp {
+    --pp-gutter: 28px;
+  }
+
+  .pp__bar {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+  }
+
+  .pp__nav {
+    top: 49px;
+    width: min(var(--nav-width, 621px), 92vw);
+  }
+
+  .pp.is-scrolled .pp__nav {
+    top: 12px;
+  }
+
+  .pp__logo {
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 22px;
+  }
+
+  .pp__nav-btn[data-nav='search'],
+  .pp__nav-btn[data-nav='user'],
+  .pp__nav-btn[data-nav='cart'] {
+    left: auto;
+  }
+  .pp__nav-btn[data-nav='search'] {
+    right: 102px;
+  }
+  .pp__nav-btn[data-nav='user'] {
+    right: 62px;
+  }
+  .pp__nav-btn[data-nav='cart'] {
+    right: 22px;
+  }
+
+  .pp__hero {
+    height: auto;
+    overflow: visible;
+  }
+
+  /* The photo is a 50/50 split (bottle left, oranges right). Framing it at about its own
+     proportions keeps the bottle fully visible, but smaller, with the oranges as a real
+     counterweight. The minimum keeps the bottle clear of the floating nav. */
+  .pp__scene {
+    position: relative;
+    height: clamp(250px, 68vw, 560px);
+    background-position: 35% 50%;
+  }
+
+  /* Same stacked layout as the home page: picture on top (fading into a blurred copy of
+     itself), glass card overlapping its lower edge */
+  .pp__hero {
+    isolation: isolate;
+    overflow: hidden;
+    padding-bottom: 28px;
+  }
+
+  .pp__hero::after {
+    content: '';
+    position: absolute;
+    inset: -30px;
+    z-index: -2;
+    background: var(--pp-hero) center / cover no-repeat;
+    -webkit-filter: blur(24px) saturate(1.1);
+    filter: blur(24px) saturate(1.1);
+  }
+
+  .pp__scene {
+    -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+  }
+
+  .pp__card {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    height: auto;
+    margin: -34px 4% 0;
+    padding: 22px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 14px;
+  }
+
+  .pp__name,
+  .pp__details,
+  .pp__pricing,
+  .pp__qty,
+  .pp__add,
+  .pp__bagnote {
+    position: static;
+  }
+
+  .pp__bagnote {
+    grid-column: 1 / -1;
+  }
+
+  .pp__name {
+    grid-column: 1;
+    font-size: 26px;
+    line-height: 34px;
+  }
+
+  .pp__pricing {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: right;
+  }
+
+  .pp__details {
+    grid-column: 1 / -1;
+    white-space: normal;
+    font-size: 12px;
+    line-height: 18px;
+    letter-spacing: 0;
+  }
+
+  .pp__details li + li {
+    margin-top: 9px;
+  }
+
+  .pp__qty {
+    grid-column: 1;
+    width: 92px;
+    height: 48px;
+  }
+
+  .pp__add {
+    grid-column: 2;
+    width: auto;
+    min-width: 150px;
+    height: 48px;
+    padding: 0 18px;
+    white-space: nowrap;
+  }
+
+  .pp__intro {
+    padding-top: 96px;
+  }
+
+  .pp__brand {
+    font-size: 34px;
+    line-height: 1.5;
+  }
+
+  .pp__lead {
+    margin-top: 28px;
+    font-size: 22px;
+    line-height: 1.9;
+    letter-spacing: 0.12em;
+  }
+
+  .pp__figure--notes {
+    height: auto;
+    aspect-ratio: 1344 / 788;
+    margin-top: 72px;
+  }
+
+  .pp__accordion {
+    margin-top: 56px;
+  }
+
+  .pp-title {
+    font-size: 26px;
+    line-height: 1.5;
+    letter-spacing: 0.3em;
+  }
+
+  .pp-acc {
+    margin-bottom: 36px;
+  }
+
+  .pp-acc.is-open {
+    margin-bottom: 64px;
+  }
+
+  .pp-acc__icon {
+    width: 22px;
+    height: 22px;
+    margin-right: 2px;
+  }
+
+  .pp-acc__icon::before {
+    top: 10px;
+  }
+
+  .pp-acc__icon::after {
+    left: 10px;
+  }
+
+  .pp-acc__body {
+    padding-top: 18px;
+    font-size: 15px;
+    line-height: 1.85;
+    letter-spacing: 0.1em;
+  }
+
+  .pp__reviews {
+    margin-top: 120px;
+    padding-bottom: 160px;
+  }
+
+  .pp-review-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 56px;
+    padding: 0;
+  }
+
+  .pp-review {
+    min-height: 0;
+  }
+
+  .pp-review__photo {
+    height: auto;
+    aspect-ratio: 1 / 1.15;
+  }
+}
+
+@media (max-width: 700px) {
+  .pp {
+    --pp-gutter: 20px;
+  }
+
+  .pp__nav {
+    top: 45px;
+    width: calc(100% - 24px);
+    height: 52px;
+    padding: 0 16px;
+  }
+
+  .pp__logo {
+    font-size: 17px;
+  }
+
+  .pp__nav-icons {
+    gap: 12px;
+  }
+
+  .pp__name {
+    font-size: 22px;
+  }
+
+  .pp__price {
+    font-size: 20px;
+  }
+
+  .pp__brand {
+    font-size: 26px;
+    letter-spacing: 0.38em;
+    padding-left: 0.38em;
+  }
+
+  .pp__lead {
+    font-size: 15px;
+    letter-spacing: 0.06em;
+  }
+
+  .pp__intro {
+    padding-top: 72px;
+  }
+
+  .pp__figure--notes {
+    margin-top: 56px;
+  }
+
+  .pp-title {
+    font-size: 19px;
+    letter-spacing: 0.22em;
+  }
+
+  .pp-acc__body {
+    font-size: 12.5px;
+    letter-spacing: 0.06em;
+  }
+
+  .pp__reviews {
+    margin-top: 88px;
+  }
+
+  .pp-review-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .pp-review__photo {
+    aspect-ratio: 1 / 1;
+  }
+
+  .pp-lightbox__panel {
+    grid-template-columns: minmax(0, 1fr);
+    overflow-y: auto;
+  }
+
+  .pp-lightbox__photo {
+    min-height: 0;
+    aspect-ratio: 1 / 1;
+  }
+
+  .pp-lightbox__body {
+    padding: 28px 24px 32px;
+  }
+}
+
+/* ==========================================================================
+   Footer inside the page (the real site footer is moved in while the page is open)
+   ========================================================================== */
+.pp .site-footer {
+  margin-top: 0;
+}
+
+/* The home page reveals its footer with a scroll animation tied to the window (GSAP ScrollTrigger).
+   This page scrolls on its own, so that animation never plays here and would leave the footer
+   invisible: always show the finished state while the footer is inside the page. */
+.pp .site-footer__panel {
+  opacity: 1 !important;
+  clip-path: none !important;
+}
+.pp .site-footer__logo {
+  opacity: 1 !important;
+  letter-spacing: 0.62em !important;
+}
+.pp .site-footer__columns > *,
+.pp .site-footer__bottom {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* ==========================================================================
+   Phone: the same top bar and bottom bar as the home page
+   - top bar: full width, 54px, logo left, search + menu right (cart and account live in
+     the bottom bar), plus a back button
+   - announcement bar sits directly under it, with no gap
+   - the bottom bar (Home · Shop · Bag · Account) stays in its original place
+   ========================================================================== */
+.pp__back {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .pp {
+    padding-bottom: calc(var(--bottom-nav-height, 62px) + env(safe-area-inset-bottom, 0px));
+  }
+
+  .pp__reviews {
+    padding-bottom: 72px; /* the footer follows directly */
+  }
+
+  .pp__bar {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    height: 34px;
+    margin-top: 54px;
+    padding-left: 0.2em;
+    font-size: 10.5px;
+    letter-spacing: 0.2em;
+    background: rgba(30, 45, 62, 0.92);
+  }
+
+  .pp__nav,
+  .pp.is-scrolled .pp__nav {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 54px;
+    padding: 0;
+    transform: none;
+    background: rgba(0, 0, 0, 0.6);
+  }
+
+  .pp__nav-icons {
+    display: contents;
+  }
+
+  .pp__nav-btn {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+  }
+
+  .pp__nav-btn svg {
+    width: 22px;
+    height: 22px;
+    stroke-width: 1.5;
+  }
+
+  .pp__nav-btn[data-nav='menu'] {
+    left: auto;
+    right: 20px;
+    top: 16px;
+  }
+
+  .pp__nav-btn[data-nav='search'] {
+    left: auto;
+    right: 62px;
+    top: 16px;
+  }
+
+  .pp__nav-btn[data-nav='user'],
+  .pp__nav-btn[data-nav='cart'] {
+    display: none;
+  }
+
+  .pp__nav-btn.pp__back {
+    display: flex;
+    left: 10px;
+    top: 7px;
+    width: 40px;
+    height: 40px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .pp__logo {
+    left: 50px;
+    top: 0;
+    height: 54px;
+    padding-left: 0;
+    transform: none;
+    font-size: 17px;
+    letter-spacing: 0.42em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp,
+  .pp * {
+    transition-duration: 0.01ms !important;
+  }
+}

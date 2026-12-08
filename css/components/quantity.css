@@ -1,0 +1,38 @@
+/* ==========================================================================
+   Quantity stepper and Add to cart
+   The stepper always shows how many of this perfume are in the bag. "Add to cart" is always clickable and adds 1.
+   ========================================================================== */
+
+.quantity__button {
+  width: 24px;
+  height: 36px;
+  font-size: 16px;
+  line-height: 36px;
+  cursor: pointer;
+  transition:
+    opacity 0.2s,
+    transform 0.15s;
+}
+
+.quantity__button:hover:not(:disabled) {
+  transform: scale(1.2);
+}
+
+.quantity__button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.quantity__value {
+  min-width: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.product-card__add {
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    filter 0.5s ease,
+    opacity 0.3s,
+    background-color 0.3s;
+}

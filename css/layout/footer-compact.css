@@ -1,0 +1,56 @@
+/* ==========================================================================
+   Compact footer (tablet and phone)
+   The scenic footer image, the collection links and the Essence links are
+   hidden at 1100px and below: the menu, the product list and the phone bottom
+   bar already cover navigation. What remains is the brand, the newsletter
+   sign-up, social links and the copyright line. Desktop is unchanged.
+   ========================================================================== */
+@media (max-width: 1100px) {
+  .footer-spacer {
+    height: 0;
+  }
+
+  .site-footer {
+    height: auto;
+    padding: 0;
+    background: #14171c;
+    overflow: hidden; /* keeps the twinkling sparkles from widening the page */
+  }
+
+  .site-footer::after,
+  .site-footer__live,
+  .site-footer__panel::before,
+  .site-footer__nav {
+    display: none;
+  }
+
+  .site-footer__panel {
+    max-width: none;
+    margin: 0;
+    padding: 44px max(24px, env(safe-area-inset-left, 0px)) 28px;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .site-footer__brand {
+    padding-bottom: 32px;
+  }
+
+  .site-footer__columns {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 32px 0;
+  }
+
+  .site-footer__bottom {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+}

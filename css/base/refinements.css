@@ -1,0 +1,170 @@
+/* ==========================================================================
+   Visual refinements
+   Focus ring, glass-card tint, cart badge and footer polish layered on the base styles.
+   ========================================================================== */
+
+:is(a, button, input):focus-visible {
+  outline: 2px solid #dcc08a;
+  outline-offset: 3px;
+}
+.site-nav.is-fixed {
+  background: rgba(0, 0, 0, 0.6);
+}
+.product-card {
+  background: rgba(10, 10, 10, 0.26);
+}
+.product-card__details {
+  color: #fff;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+}
+.product-card__was {
+  color: rgba(255, 255, 255, 0.8);
+}
+.product-card__add {
+  background-color: color-mix(in srgb, var(--accent) 70%, #000);
+}
+.quantity {
+  background: rgba(255, 255, 255, 0.14);
+}
+.cart-badge {
+  position: absolute;
+  top: -7px;
+  right: -9px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: #dcc08a;
+  color: #111;
+  font-size: 10px;
+  line-height: 16px;
+  text-align: center;
+  display: none;
+}
+#products {
+  counter-reset: s;
+}
+.product {
+  counter-increment: s;
+}
+.product-card__name::before {
+  content: 'No. 0' counter(s);
+  display: block;
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.2em;
+  font-weight: 400;
+  opacity: 0.85;
+}
+.site-footer__link {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.95);
+}
+.site-footer__heading {
+  font-size: 11.5px;
+}
+.site-footer__perks li {
+  font-size: 11px;
+}
+.site-footer__bottom {
+  font-size: 11px;
+  color: #fff;
+}
+.newsletter__text {
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.92);
+}
+.newsletter__input {
+  font-size: 13px;
+}
+.newsletter__submit {
+  font-size: 11px;
+}
+.site-footer__panel {
+  background: linear-gradient(
+    180deg,
+    rgba(14, 20, 28, 0.7),
+    rgba(22, 26, 32, 0.6) 55%,
+    rgba(48, 38, 28, 0.55)
+  );
+}
+@media (min-width: 1101px) {
+  .hero {
+    --hero-title-size: clamp(28px, 3vw, 60px);
+  }
+  .hero::before {
+    background: rgba(0, 0, 0, 0.28);
+  }
+  .hero__title {
+    top: 38%;
+    text-shadow: 0 2px 28px rgba(0, 0, 0, 0.35);
+  }
+  .hero__cta {
+    top: 55%;
+    width: 220px;
+    height: 56px;
+    font-size: 13px;
+    border: 1px solid #fff;
+    background: transparent;
+  }
+  .hero__cta:hover {
+    background: #fff;
+    color: #222;
+  }
+  .product-card {
+    height: 192px;
+  }
+  .product-card__name {
+    left: 48px;
+    top: 24px;
+    font-size: 22px;
+    line-height: 32px;
+  }
+  #products .product:nth-of-type(4n + 1) .product-card__name {
+    font-size: 30px;
+  }
+  .product-card__details {
+    left: 48px;
+    top: 88px;
+    font-size: 13px;
+    line-height: 20px;
+    letter-spacing: 0.12em;
+  }
+  .product-card__details li + li {
+    margin-top: 6px;
+  }
+  /* Buy column: price and MRP at the top, quantity and "Add to cart" side by side on one row */
+  .product-card__pricing {
+    left: 383px;
+    top: 24px;
+  }
+  .product-card__price {
+    font-size: 28px;
+    line-height: 34px;
+  }
+  .product-card__quantity {
+    left: 486px;
+    top: 72px;
+    width: 88px;
+    height: 52px;
+  }
+  .product-card__add {
+    left: 587px;
+    top: 72px;
+    width: 334px;
+    height: 52px;
+  }
+  .site-footer {
+    height: 1160px;
+  }
+  .site-footer__panel {
+    padding: 64px 80px;
+  }
+  .site-footer__columns {
+    gap: 48px;
+    padding: 48px 0;
+  }
+  .site-footer__list {
+    gap: 20px;
+  }
+}

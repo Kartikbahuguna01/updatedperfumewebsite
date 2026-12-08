@@ -1,0 +1,11 @@
+/* ==========================================================================
+   Icons
+   One fine, sharp line weight for the navigation and About icons.
+   ========================================================================== */
+.site-nav svg,
+.bottom-nav__item svg,
+.about__points svg {
+  stroke-width: 1.2;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}

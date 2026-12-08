@@ -1,0 +1,60 @@
+/* ==========================================================================
+   Shop: account / profile panel
+   ========================================================================== */
+
+.pf {
+  padding: 76px 40px 48px;
+}
+.av {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  font-weight: 200;
+  margin-bottom: 18px;
+}
+.pf h2.n {
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+.pf details {
+  border-top: 1px solid var(--ln);
+  padding: 18px 0;
+}
+.pf details:last-of-type {
+  border-bottom: 1px solid var(--ln);
+}
+.pf summary {
+  cursor: pointer;
+  font-size: 12px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+.o1 {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--ln);
+  font-size: 13px;
+}
+.o1:last-child {
+  border: 0;
+}
+.wr {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 0;
+}
+.wr img {
+  width: 48px;
+  height: 60px;
+  object-fit: contain;
+}
+.wr .lk {
+  display: block;
+  margin-top: 2px;
+}

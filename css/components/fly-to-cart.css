@@ -1,0 +1,45 @@
+/* ==========================================================================
+   Fly to cart
+   Bottle that arcs into the cart icon (js/features/fly-to-cart.js).
+   ========================================================================== */
+.fly {
+  position: fixed;
+  z-index: 400;
+  width: 72px;
+  height: 90px;
+  object-fit: contain;
+  pointer-events: none;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.28)) drop-shadow(0 0 14px rgba(220, 192, 138, 0.7));
+}
+
+/* Trail copies that follow the lead bottle */
+.fly--ghost {
+  z-index: 399;
+  filter: blur(3px) drop-shadow(0 0 12px rgba(220, 192, 138, 0.9));
+}
+
+/* Ring that ripples out of the cart icon on landing */
+.fly-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 2px solid var(--color-gold);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: fly-ring 0.7s ease-out forwards;
+}
+
+@keyframes fly-ring {
+  from {
+    transform: scale(0.5);
+    opacity: 1;
+  }
+  to {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
